@@ -625,15 +625,16 @@ var GOALS=[33,99,100,500,1000];
 var tb={d:0,c:0,g:2,total:0};
 try{var _tb=JSON.parse(ls("tasbih")||"null");if(_tb&&typeof _tb==="object")tb=_tb}catch(e){}
 function tbSave(){ls("tasbih",JSON.stringify(tb))}
+function arNum(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
 function tbChips(){
   $("dhikrs").innerHTML=DHIKRS.map(function(x,i){return '<button class="btn s" type="button" data-d="'+i+'" style="'+(i===tb.d?"outline:2px solid var(--g);font-weight:800":"")+'">'+x+'</button>'}).join("");
 }
 function tbRender(){
   $("dhikr").textContent=DHIKRS[tb.d];
-  $("tbtn").textContent=tb.c;
-  $("tgoal").textContent="الهدف: "+GOALS[tb.g];
-  $("tinfo").textContent=tb.c>=GOALS[tb.g]?"🎉 أتممت "+GOALS[tb.g]+" — تقبل الله":"اضغط على الزر للتسبيح";
-  $("ttotal").textContent="المجموع الكلي: "+tb.total;
+  $("tbtn").textContent=arNum(tb.c);
+  $("tgoal").textContent="الهدف: "+arNum(GOALS[tb.g]);
+  $("tinfo").textContent=tb.c>=GOALS[tb.g]?"🎉 أتممت "+arNum(GOALS[tb.g])+" — تقبل الله":"اضغط على الزر للتسبيح";
+  $("ttotal").textContent="المجموع الكلي: "+arNum(tb.total);
 }
 $("tbtn").addEventListener("click",function(){tb.c++;tb.total++;if(navigator.vibrate)navigator.vibrate(10);tbSave();tbRender()});
 $("treset").addEventListener("click",function(){tb.c=0;tbSave();tbRender()});
